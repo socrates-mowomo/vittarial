@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/hero-comunidad",
+  "version": "1.0.0",
+  "title": "mwm Hero Comunidad",
+  "category": "vittarial-comunidad",
+  "description": "Hero de Comunidad con título, descripción, CTA e imagen panorámica.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Bienestar que se siente"
+    },
+    "description": {
+      "type": "string",
+      "default": "Una comunidad online donde aprender, compartir y cuidar la salud con apoyo profesional, recursos prácticos y contenidos que inspiran cambios reales."
+    },
+    "ctaText": {
+      "type": "string",
+      "default": "Descubre nuestra comunidad"
+    },
+    "ctaUrl": {
+      "type": "string",
+      "default": "#"
+    },
+    "imageUrl": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

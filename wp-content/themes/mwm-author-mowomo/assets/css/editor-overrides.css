@@ -1,0 +1,25 @@
+/**
+ * Ajustes mínimos para que el editor se parezca al frontend.
+ * Este archivo solo se carga en el editor (no afecta al sitio público).
+ */
+
+.editor-styles-wrapper {
+	font-family: var(--vit-font-body);
+	color: var(--vit-slate);
+}
+
+/* Evita que el editor herede el "reset" global del theme (p.ej. body{margin:0})
+   y mejora la lectura/espaciado dentro del canvas del editor. */
+.editor-styles-wrapper .wp-site-blocks,
+.editor-styles-wrapper .is-root-container {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+/* Alineaciones wide/full más consistentes cuando el bloque usa contenedores propios */
+.editor-styles-wrapper .alignwide,
+.editor-styles-wrapper .alignfull {
+	margin-left: auto;
+	margin-right: auto;
+}
+

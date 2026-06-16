@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/breadcrumbs",
+  "version": "1.0.0",
+  "title": "mwm Breadcrumbs",
+  "category": "mwm",
+  "description": "Breadcrumbs basados en jerarquía del menú principal (solo si la página es subelemento).",
+  "textdomain": "mwm-blocks",
+  "attributes": {},
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

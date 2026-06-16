@@ -1,0 +1,91 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/comunidad",
+  "version": "1.0.0",
+  "title": "mwm Comunidad y Recursos",
+  "category": "mwm",
+  "description": "Sección de suscripción a la comunidad de bienestar: tarjetas de servicios, precio y CTA de alta.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Únete a nuestra comunidad de bienestar"
+    },
+    "subtitle": {
+      "type": "string",
+      "default": "Accede a acompañamiento experto, recursos exclusivos y una comunidad activa por solo 10€/mes. Sin permanencia, cancela cuando quieras."
+    },
+    "cards": {
+      "type": "array",
+      "default": []
+    },
+    "price": {
+      "type": "string",
+      "default": "10€/mes"
+    },
+    "billingLabel": {
+      "type": "string",
+      "default": "Facturación mensual"
+    },
+    "billingNote": {
+      "type": "string",
+      "default": "Sin permanencia · Cancela antes del día 25 de cada mes"
+    },
+    "perks": {
+      "type": "array",
+      "default": []
+    },
+    "ctaText": {
+      "type": "string",
+      "default": "Unirme a la comunidad"
+    },
+    "ctaUrl": {
+      "type": "string",
+      "default": "#"
+    },
+    "altCtaText": {
+      "type": "string",
+      "default": "Descubre todo lo que incluye tu suscripción"
+    },
+    "altCtaUrl": {
+      "type": "string",
+      "default": "#"
+    },
+    "annualPrice": {
+      "type": "string",
+      "default": "96€/año"
+    },
+    "annualBillingLabel": {
+      "type": "string",
+      "default": "Facturación anual"
+    },
+    "annualBillingNote": {
+      "type": "string",
+      "default": "Ahorra frente al plan mensual · Renovación automática cada 12 meses"
+    },
+    "annualPerks": {
+      "type": "array",
+      "default": []
+    },
+    "annualCtaText": {
+      "type": "string",
+      "default": "Unirme a la comunidad"
+    },
+    "annualCtaUrl": {
+      "type": "string",
+      "default": "#"
+    },
+    "annualAltCtaText": {
+      "type": "string",
+      "default": "Descubre todo lo que incluye tu suscripción"
+    },
+    "annualAltCtaUrl": {
+      "type": "string",
+      "default": "#"
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/cards-comunidad",
+  "version": "1.0.0",
+  "title": "mwm Cards Comunidad",
+  "category": "vittarial-comunidad",
+  "description": "Sección con título + descripción y 4 tarjetas de beneficios de la comunidad.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "title": { "type": "string", "default": "Lo que encontrarás en la comunidad" },
+    "titleHighlight": { "type": "string", "default": "Vittarial" },
+    "description": { "type": "string", "default": "Formar parte de esta comunidad significa acompañamiento, aprendizaje y bienestar compartido." },
+    "cards": {
+      "type": "array",
+      "default": [
+        {
+          "imageId": 0,
+          "imageUrl": "",
+          "title": "Acompañamiento experto",
+          "description": "Contenidos validados por profesionales en nutrición y medicina integrativa, con orientación clara y práctica",
+          "iconKey": "acompanamiento"
+        },
+        {
+          "imageId": 0,
+          "imageUrl": "",
+          "title": "Comunidad activa",
+          "description": "Un espacio donde compartir experiencias, resolver dudas y avanzar junto a otras personas con intereses similares",
+          "iconKey": "comunidad"
+        },
+        {
+          "imageId": 0,
+          "imageUrl": "",
+          "title": "Recursos útiles y aplicables",
+          "description": "Material descargable, vídeos, recetas y guías, todo ello diseñado para ayudarte a incorporar hábitos sostenibles",
+          "iconKey": "recursos"
+        },
+        {
+          "imageId": 0,
+          "imageUrl": "",
+          "title": "Bienestar real y alcanzable",
+          "description": "Sin modas ni extremos; solo pasos concretos hacia una vida más equilibrada y consciente",
+          "iconKey": "bienestar"
+        }
+      ]
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}
+

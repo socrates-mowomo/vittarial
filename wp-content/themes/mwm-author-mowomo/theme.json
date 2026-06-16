@@ -1,0 +1,244 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "color": {
+      "palette": [
+        {
+          "slug": "lz-color-f8f7f6",
+          "color": "#f8f7f6",
+          "name": "#f8f7f6"
+        },
+        {
+          "slug": "lz-color-102e3e",
+          "color": "#102e3e",
+          "name": "#102e3e"
+        },
+        {
+          "slug": "lz-color-25dbbf",
+          "color": "#25dbbf",
+          "name": "#25dbbf"
+        },
+        {
+          "slug": "lz-color-415c6b",
+          "color": "#415c6b",
+          "name": "#415c6b"
+        },
+        {
+          "slug": "lz-color-b76e6e",
+          "color": "#b76e6e",
+          "name": "#b76e6e"
+        },
+        {
+          "slug": "lz-color-0f2e3f",
+          "color": "#0f2e3f",
+          "name": "#0f2e3f"
+        },
+        {
+          "slug": "lz-color-1cdbbf",
+          "color": "#1cdbbf",
+          "name": "#1cdbbf"
+        },
+        {
+          "slug": "lz-color-000000",
+          "color": "#000000",
+          "name": "#000000"
+        },
+        {
+          "slug": "lz-color-ffffff",
+          "color": "#ffffff",
+          "name": "#ffffff"
+        },
+        {
+          "slug": "lz-color-aae3db",
+          "color": "#aae3db",
+          "name": "#aae3db"
+        },
+        {
+          "slug": "lz-color-ebebeb",
+          "color": "#ebebeb",
+          "name": "#ebebeb"
+        },
+        {
+          "slug": "lz-color-c9ebe6",
+          "color": "#c9ebe6",
+          "name": "#c9ebe6"
+        },
+        {
+          "slug": "lz-color-e6e7e8",
+          "color": "#e6e7e8",
+          "name": "#e6e7e8"
+        }
+      ]
+    },
+    "typography": {
+      "fontSizes": [
+        {
+          "slug": "lz-font-size-16",
+          "size": "16px",
+          "name": "16px"
+        },
+        {
+          "slug": "lz-font-size-56",
+          "size": "56px",
+          "name": "56px"
+        },
+        {
+          "slug": "lz-font-size-40",
+          "size": "40px",
+          "name": "40px"
+        },
+        {
+          "slug": "lz-font-size-24",
+          "size": "24px",
+          "name": "24px"
+        },
+        {
+          "slug": "lz-font-size-64",
+          "size": "64px",
+          "name": "64px"
+        },
+        {
+          "slug": "lz-font-size-14",
+          "size": "14px",
+          "name": "14px"
+        },
+        {
+          "slug": "lz-font-size-20",
+          "size": "20px",
+          "name": "20px"
+        }
+      ]
+    },
+    "spacing": {
+      "spacingSizes": []
+    },
+    "custom": {
+      "lienzo": {
+        "generatedAt": "2026-04-19T23:09:40.685Z",
+        "source": "Vittarial - Novalo (Copia)",
+        "typography": [
+          {
+            "slug": "urbanist-medium-16",
+            "name": "Urbanist-Medium-16",
+            "fontFamily": "Urbanist",
+            "fontWeight": "Medium",
+            "fontSize": "16px",
+            "lineHeight": null,
+            "letterSpacing": null
+          },
+          {
+            "slug": "urbanist-semibold-16",
+            "name": "Urbanist-SemiBold-16",
+            "fontFamily": "Urbanist",
+            "fontWeight": "SemiBold",
+            "fontSize": "16px",
+            "lineHeight": null,
+            "letterSpacing": null
+          },
+          {
+            "slug": "outfit-regular-16",
+            "name": "Outfit-Regular-16",
+            "fontFamily": "Outfit",
+            "fontWeight": "Regular",
+            "fontSize": "16px",
+            "lineHeight": null,
+            "letterSpacing": null
+          },
+          {
+            "slug": "outfit-regular-56",
+            "name": "Outfit-Regular-56",
+            "fontFamily": "Outfit",
+            "fontWeight": "Regular",
+            "fontSize": "56px",
+            "lineHeight": 1.2,
+            "letterSpacing": null
+          },
+          {
+            "slug": "urbanist-regular-16",
+            "name": "Urbanist-Regular-16",
+            "fontFamily": "Urbanist",
+            "fontWeight": "Regular",
+            "fontSize": "16px",
+            "lineHeight": 1.2,
+            "letterSpacing": null
+          },
+          {
+            "slug": "outfit-regular-40",
+            "name": "Outfit-Regular-40",
+            "fontFamily": "Outfit",
+            "fontWeight": "Regular",
+            "fontSize": "40px",
+            "lineHeight": null,
+            "letterSpacing": null
+          },
+          {
+            "slug": "outfit-regular-24",
+            "name": "Outfit-Regular-24",
+            "fontFamily": "Outfit",
+            "fontWeight": "Regular",
+            "fontSize": "24px",
+            "lineHeight": 1,
+            "letterSpacing": null
+          },
+          {
+            "slug": "outfit-medium-64",
+            "name": "Outfit-Medium-64",
+            "fontFamily": "Outfit",
+            "fontWeight": "Medium",
+            "fontSize": "64px",
+            "lineHeight": 1.2,
+            "letterSpacing": null
+          },
+          {
+            "slug": "urbanist-bold-14",
+            "name": "Urbanist-Bold-14",
+            "fontFamily": "Urbanist",
+            "fontWeight": "Bold",
+            "fontSize": "14px",
+            "lineHeight": 1.2,
+            "letterSpacing": null
+          },
+          {
+            "slug": "urbanist-regular-14",
+            "name": "Urbanist-Regular-14",
+            "fontFamily": "Urbanist",
+            "fontWeight": "Regular",
+            "fontSize": "14px",
+            "lineHeight": 1.2,
+            "letterSpacing": null
+          },
+          {
+            "slug": "urbanist-semibold-20",
+            "name": "Urbanist-SemiBold-20",
+            "fontFamily": "Urbanist",
+            "fontWeight": "SemiBold",
+            "fontSize": "20px",
+            "lineHeight": "20px",
+            "letterSpacing": null
+          },
+          {
+            "slug": "urbanist-bold-16",
+            "name": "Urbanist-Bold-16",
+            "fontFamily": "Urbanist",
+            "fontWeight": "Bold",
+            "fontSize": "16px",
+            "lineHeight": 1.2,
+            "letterSpacing": null
+          },
+          {
+            "slug": "outfit-medium-24",
+            "name": "Outfit-Medium-24",
+            "fontFamily": "Outfit",
+            "fontWeight": "Medium",
+            "fontSize": "24px",
+            "lineHeight": 1.2,
+            "letterSpacing": null
+          }
+        ],
+        "shadows": [],
+        "radii": []
+      }
+    }
+  }
+}

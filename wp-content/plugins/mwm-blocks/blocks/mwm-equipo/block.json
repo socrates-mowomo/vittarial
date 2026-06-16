@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/equipo",
+  "version": "1.0.0",
+  "title": "mwm Equipo",
+  "category": "vittarial-quienes-somos",
+  "description": "Muestra las tarjetas de los miembros del equipo publicados. El orden se puede ajustar en la barra lateral del bloque.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "orderedTeamMemberIds": {
+      "type": "array",
+      "default": []
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

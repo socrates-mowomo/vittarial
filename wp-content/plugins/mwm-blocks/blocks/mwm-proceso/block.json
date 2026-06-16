@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/proceso",
+  "version": "1.0.0",
+  "title": "mwm Proceso de trabajo",
+  "category": "mwm",
+  "description": "Sección 'Cómo trabajamos contigo' con pasos del proceso y CTA.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Cómo trabajamos contigo"
+    },
+    "steps": {
+      "type": "array",
+      "default": []
+    },
+    "ctaText": {
+      "type": "string",
+      "default": "Habla con nuestro equipo"
+    },
+    "ctaUrl": {
+      "type": "string",
+      "default": "#"
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

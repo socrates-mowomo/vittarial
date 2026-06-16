@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/refuerzo-sueroterapias",
+  "version": "1.0.0",
+  "title": "mwm Refuerzo Sueroterapias",
+  "category": "mwm",
+  "description": "Sección plan mensual con texto e izquierda, lista de recursos con iconos, CTA e imagen a la derecha.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "title":       { "type": "string", "default": "Un plan mensual para cuidar tu bienestar" },
+    "description": { "type": "string", "default": "Cada mes, nuestra comunidad ofrece contenidos y actividades diseñadas para ayudarte a conocerte mejor, escuchar tu cuerpo y avanzar hacia un bienestar real y sostenible. No se trata solo de aprender, sino de aplicar lo que descubres para sentirte mejor en tu día a día.\n\nEncontrarás herramientas prácticas, recursos exclusivos y experiencias guiadas por profesionales que te acompañan en cada paso. Estos son algunos de los recursos disponibles:" },
+    "ctaText":     { "type": "string", "default": "Descubre cómo empezar" },
+    "ctaUrl":      { "type": "string", "default": "#" },
+    "features":    { "type": "array",  "default": [] },
+    "bottomText":  { "type": "string", "default": "Todo el contenido está pensado para que avances a tu ritmo, con autonomía y seguridad, en un entorno de apoyo y acompañamiento constante." },
+    "imageUrl":    { "type": "string", "default": "" }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

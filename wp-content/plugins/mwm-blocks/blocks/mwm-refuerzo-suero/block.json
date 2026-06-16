@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/refuerzo-suero",
+  "version": "1.0.0",
+  "title": "mwm Refuerzo Suero",
+  "category": "mwm",
+  "description": "Sección medios+texto para orientar al usuario en la elección de sueroterapia: imagen izquierda, beneficios y dos CTAs.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "imageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "title": {
+      "type": "string",
+      "default": "¿No sabes qué sueroterapia elegir?"
+    },
+    "description": {
+      "type": "string",
+      "default": "Cada cuerpo es diferente. En Vittarial analizamos tu caso de forma individualizada para recomendarte el tratamiento intravenoso más adecuado a tu objetivo."
+    },
+    "features": {
+      "type": "array",
+      "default": []
+    },
+    "cta1Text": {
+      "type": "string",
+      "default": "Consultar mi caso sin compromiso"
+    },
+    "cta1Url": {
+      "type": "string",
+      "default": "#"
+    },
+    "cta2Text": {
+      "type": "string",
+      "default": "Ver todas las sueroterapias"
+    },
+    "cta2Url": {
+      "type": "string",
+      "default": "#"
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

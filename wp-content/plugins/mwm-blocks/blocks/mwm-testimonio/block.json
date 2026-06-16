@@ -1,0 +1,66 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/testimonio",
+  "version": "1.0.0",
+  "title": "mwm Testimonio",
+  "category": "mwm",
+  "description": "Sección de testimonio con imagen de fondo, glassmorphism e imágenes decorativas laterales.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Historias de recuperación real"
+    },
+    "subtitle": {
+      "type": "string",
+      "default": "Cada historia es un ejemplo real de que un enfoque integrativo se centra en la causa, no en los meros síntomas."
+    },
+    "useBlockCards": {
+      "type": "boolean",
+      "default": true
+    },
+    "shortcodeContent": {
+      "type": "string",
+      "default": ""
+    },
+    "cards": {
+      "type": "array",
+      "default": [
+        {
+          "imageId": 0,
+          "imageUrl": "",
+          "name": "Clara R.",
+          "emphasis": "Paciente verificada",
+          "sections": [
+            { "sectionTitle": "Problema", "sectionText": "Alta concentración de vitamina C con efecto antioxidante y antiinflamatorio para fortalecer las defensas y combatir la fatiga" },
+            { "sectionTitle": "Solución", "sectionText": "Alta concentración de vitamina C con efecto antioxidante y antiinflamatorio para fortalecer las defensas y combatir la fatiga" }
+          ]
+        },
+        {
+          "imageId": 0,
+          "imageUrl": "",
+          "name": "Clara R.",
+          "emphasis": "Paciente verificada",
+          "sections": [
+            { "sectionTitle": "Problema", "sectionText": "Alta concentración de vitamina C con efecto antioxidante y antiinflamatorio para fortalecer las defensas y combatir la fatiga" },
+            { "sectionTitle": "Solución", "sectionText": "Alta concentración de vitamina C con efecto antioxidante y antiinflamatorio para fortalecer las defensas y combatir la fatiga" }
+          ]
+        },
+        {
+          "imageId": 0,
+          "imageUrl": "",
+          "name": "Clara R.",
+          "emphasis": "Paciente verificada",
+          "sections": [
+            { "sectionTitle": "Problema", "sectionText": "Alta concentración de vitamina C con efecto antioxidante y antiinflamatorio para fortalecer las defensas y combatir la fatiga" },
+            { "sectionTitle": "Solución", "sectionText": "Alta concentración de vitamina C con efecto antioxidante y antiinflamatorio para fortalecer las defensas y combatir la fatiga" }
+          ]
+        }
+      ]
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

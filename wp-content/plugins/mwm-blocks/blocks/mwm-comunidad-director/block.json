@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/comunidad-director",
+  "version": "1.0.0",
+  "title": "mwm Comunidad Director",
+  "category": "vittarial-comunidad",
+  "description": "Sección de presentación del director de la comunidad con foto, nombre, bio y texto.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "title":       { "type": "string", "default": "Conocimiento y experiencia a tu lado" },
+    "description": { "type": "string", "default": "La comunidad Vittarial la dirige el Dr. Fontanals, especialista en medicina integrativa y nutrición, junto a un equipo de profesionales invitados.\n\nCada mes se revisan los contenidos clave y se celebran consultorios en directo para responder preguntas y acompañar el proceso de bienestar desde una mirada médica y humana." },
+    "imageUrl":    { "type": "string", "default": "" },
+    "personName":  { "type": "string", "default": "Jaume Fontanals" },
+    "personBio":   { "type": "string", "default": "El Dr. Fontanals se licenció en Medicina en la Universidad de Navarra (UNAV). No tardó en comprender que la salud debe entenderse de manera holística; su objetivo es atender las causas profundas de las enfermedades, no solo los síntomas visibles." }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

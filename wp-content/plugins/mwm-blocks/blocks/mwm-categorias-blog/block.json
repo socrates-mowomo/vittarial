@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/categorias-blog",
+  "version": "1.0.0",
+  "title": "mwm Categorías Blog",
+  "category": "vittarial-blog",
+  "description": "Sección de categorías del blog con tarjetas de imagen y enlace.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "title": { "type": "string", "default": "¿Qué te gustaría descubrir hoy?" },
+    "items": { "type": "array", "default": [] }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

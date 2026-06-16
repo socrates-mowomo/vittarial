@@ -1,0 +1,67 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/plan-estrella",
+  "version": "1.0.0",
+  "title": "mwm Plan Estrella",
+  "category": "mwm",
+  "description": "Plan destacado con dos tarjetas de contenido, imagen de fondo, precio y CTAs.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "badge": {
+      "type": "string",
+      "default": "Plan premium"
+    },
+    "title": {
+      "type": "string",
+      "default": "Un programa integral para recuperar tu energía y bienestar"
+    },
+    "includesTitle": {
+      "type": "string",
+      "default": "Lo que incluye"
+    },
+    "includesText": {
+      "type": "string",
+      "default": "Consulta inicial de medicina integrativa (90 min)\nConsultas de seguimiento nutricional y médico\nPlan alimentario personalizado y adaptable\nPauta de suplementación individualizada\nSoporte por e-mail entre consultas"
+    },
+    "idealTitle": {
+      "type": "string",
+      "default": "Este plan es ideal si experimentas"
+    },
+    "idealText": {
+      "type": "string",
+      "default": "Consulta inicial de medicina integrativa (90 min)\nConsultas de seguimiento nutricional y médico\nPlan alimentario personalizado y adaptable\nPauta de suplementación individualizada\nSoporte por e-mail entre consultas"
+    },
+    "imageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "price": {
+      "type": "string",
+      "default": "Desde 45€/mes"
+    },
+    "ctaText": {
+      "type": "string",
+      "default": "Quiero recuperar mi vitalidad"
+    },
+    "ctaUrl": {
+      "type": "string",
+      "default": "#"
+    },
+    "altCtaLabel": {
+      "type": "string",
+      "default": "¿Necesitas algo más específico?"
+    },
+    "altCtaText": {
+      "type": "string",
+      "default": "Consulta otras opciones"
+    },
+    "altCtaUrl": {
+      "type": "string",
+      "default": "#"
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/servicios-destacados",
+  "version": "1.0.0",
+  "title": "mwm Servicios destacados",
+  "category": "vittarial-quienes-somos",
+  "description": "Grid 2×2 de tarjetas de servicios sobre fondo oscuro, con imagen, descripción, bullets y CTA.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "sectionTitle": {
+      "type": "string",
+      "default": "Nuestros servicios"
+    },
+    "sectionDesc": {
+      "type": "string",
+      "default": "En Vittarial, contamos con un equipo multidisciplinar especializado en medicina integrativa, nutrición clínica y diagnóstico funcional. Creemos en la ciencia, la escucha activa y el acompañamiento cercano. Por ello, ofrecemos una gama completa de servicios diseñados para abordar tu salud desde múltiples perspectivas: desde consultas personalizadas hasta análisis de laboratorio avanzados y tratamientos intravenosos."
+    },
+    "services": {
+      "type": "array",
+      "default": []
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

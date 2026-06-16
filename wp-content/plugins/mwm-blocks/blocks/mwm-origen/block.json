@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/origen",
+  "version": "1.0.0",
+  "title": "mwm El origen de Vittarial",
+  "category": "vittarial-quienes-somos",
+  "description": "Sección historia con imagen hero + panel glassmorphism + columnas de texto y foto.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "sectionTitle": {
+      "type": "string",
+      "default": "El origen de Vittarial"
+    },
+    "heroImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "storyText": {
+      "type": "string",
+      "default": "Vittarial nace de la visión del Dr. Jaume Fontanals Jorba, médico especializado en medicina integrativa, que durante años observó una carencia profunda en el modelo sanitario actual: se trataban los síntomas, pero no se comprendía la causa.\n\nA lo largo de su experiencia clínica, el Dr. Fontanals vio cómo muchos pacientes llegaban con diagnósticos imprecisos: síndromes de intestino irritable, fatiga crónica, inflamaciones persistentes y tratamientos que solo aliviaban parcialmente.\n\nEsa realidad despertó una pregunta constante:\n\n\"¿Y si lo que llamamos enfermedad es, en realidad, la consecuencia de un desequilibrio más profundo que nadie está buscando?\""
+    },
+    "storyQuote": {
+      "type": "string",
+      "default": "¿Y si lo que llamamos enfermedad es, en realidad, la consecuencia de un desequilibrio más profundo que nadie está buscando?"
+    },
+    "imageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "text1": {
+      "type": "string",
+      "default": "Desde esa inquietud nació Vittarial, una clínica que une medicina basada en evidencia, nutrición clínica y análisis funcional avanzado para entender qué ocurre dentro del cuerpo y restaurar el equilibrio desde su raíz.\n\nHoy, Vittarial representa una forma distinta de ejercer la medicina:"
+    },
+    "text2": {
+      "type": "string",
+      "default": "Cada protocolo, cada análisis y cada tratamiento nacen del mismo propósito que inspiró su creación: ayudar a las personas a comprender su salud, recuperar su energía y alcanzar su máximo potencial de bienestar."
+    },
+    "bullets": {
+      "type": "array",
+      "default": []
+    },
+    "linkText": {
+      "type": "string",
+      "default": "Conoce más sobre la trayectoria y filosofía del Dr Fontanals en drfontanals.com"
+    },
+    "linkUrl": {
+      "type": "string",
+      "default": "#"
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

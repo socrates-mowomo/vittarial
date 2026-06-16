@@ -1,0 +1,12 @@
+# Ignorar todo por defecto
+/*
+
+# Excepciones: theme y plugin propios
+!themes/
+themes/*
+!themes/mwm-author-mowomo/
+
+!plugins/
+plugins/*
+!plugins/mwm-blocks/
+!.gitignore

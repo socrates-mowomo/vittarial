@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/prefooter",
+  "version": "1.0.0",
+  "title": "mwm Prefooter CTA",
+  "category": "mwm",
+  "description": "Sección de cierre hero con imagen de fondo, título, descripción, feature chip y dos CTAs.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "imageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "title": {
+      "type": "string",
+      "default": "Da el primer paso hacia tu recuperación"
+    },
+    "description": {
+      "type": "string",
+      "default": "No mereces vivir con síntomas que limitan tu día a día. En Vittarial, encontramos respuestas donde otros no las ven para ayudarte a entender el origen del problema y a recuperar el equilibrio de tu cuerpo desde la raíz."
+    },
+    "featureText": {
+      "type": "string",
+      "default": "Evaluación integral en tu primera visita para realizar las pruebas posteriores que necesites"
+    },
+    "cta1Text": {
+      "type": "string",
+      "default": "Empieza a sentirte mejor"
+    },
+    "cta1Url": {
+      "type": "string",
+      "default": "#"
+    },
+    "cta2Text": {
+      "type": "string",
+      "default": "Cuéntanos tu caso"
+    },
+    "cta2Url": {
+      "type": "string",
+      "default": "#"
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

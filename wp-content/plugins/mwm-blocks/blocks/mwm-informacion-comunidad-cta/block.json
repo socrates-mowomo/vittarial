@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/informacion-comunidad-cta",
+  "version": "1.0.0",
+  "title": "mwm Información Comunidad CTA",
+  "category": "vittarial-comunidad",
+  "description": "Hero CTA con fondo + bloque informativo/avisos de la comunidad.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "imageUrl": { "type": "string", "default": "" },
+    "title": { "type": "string", "default": "Una comunidad para quienes buscan bienestar real" },
+    "description": { "type": "string", "default": "Un espacio pensado para aprender a cuidar tu salud, conocerte mejor y avanzar hacia un bienestar duradero y sostenible, con apoyo profesional y conexión constante." },
+    "ctaText": { "type": "string", "default": "Únete a la comunidad" },
+    "ctaUrl": { "type": "string", "default": "#" },
+    "infoTitle": { "type": "string", "default": "¿Qué no podrás encontrar en la comunidad" },
+    "infoTitleHighlight": { "type": "string", "default": "Vittarial" },
+    "infoTitleSuffix": { "type": "string", "default": "?" },
+    "infoIntro": { "type": "string", "default": "Para obtener un tratamiento, diagnóstico o seguimiento personalizado, te recomendamos agendar una consulta en la Clínica Vittarial." },
+    "items": { "type": "array", "default": [] }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}
+

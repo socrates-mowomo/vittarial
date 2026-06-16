@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/confianza",
+  "version": "1.0.0",
+  "title": "mwm Por qué confiar",
+  "category": "mwm",
+  "description": "Sección 'Por qué confiar en Vittarial' con tarjetas de valores y bloque de features.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Por qué confiar en Vittarial"
+    },
+    "subtitle": {
+      "type": "string",
+      "default": "Más que una clínica, somos un equipo comprometido con tu bienestar a largo plazo"
+    },
+    "cards": {
+      "type": "array",
+      "default": []
+    },
+    "bottomTitle": {
+      "type": "string",
+      "default": "Tu salud merece un enfoque que te ponga en el centro"
+    },
+    "bottomSubtitle": {
+      "type": "string",
+      "default": "En Vittarial, no trabajamos con protocolos estándar, sino que ofrecemos soluciones únicas para cada persona"
+    },
+    "features": {
+      "type": "array",
+      "default": []
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

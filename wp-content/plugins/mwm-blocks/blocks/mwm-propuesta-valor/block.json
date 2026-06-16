@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/propuesta-valor",
+  "version": "1.0.0",
+  "title": "mwm Propuesta de Valor",
+  "category": "mwm",
+  "description": "Sección de propuesta de valor con título, CTA y tres tarjetas con imagen de fondo.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Tres pilares para tu transformación"
+    },
+    "ctaText": {
+      "type": "string",
+      "default": "Solicita tu plan integrativo personalizado"
+    },
+    "ctaUrl": {
+      "type": "string",
+      "default": "#"
+    },
+    "items": {
+      "type": "array",
+      "default": []
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

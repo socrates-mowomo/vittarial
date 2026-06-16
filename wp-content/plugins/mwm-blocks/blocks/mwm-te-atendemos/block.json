@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/te-atendemos",
+  "version": "1.0.0",
+  "title": "mwm Te atendemos",
+  "category": "vittarial-contacto",
+  "description": "Cuatro tarjetas oscuras con las diferentes vías de contacto: teléfono, email, formulario y consulta.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": ""
+    },
+    "cards": {
+      "type": "array",
+      "default": []
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

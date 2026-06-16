@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/beneficios-categorias",
+  "version": "1.0.0",
+  "title": "mwm Beneficios Categorías",
+  "category": "vittarial-categorias",
+  "description": "Sección introductoria para páginas de categorías con título enriquecido, subtítulo y textos.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Vittarial: un espacio para recuperar tu bienestar"
+    },
+    "subtitle": {
+      "type": "string",
+      "default": "Más que una clínica, un acompañamiento hacia tu equilibrio"
+    },
+    "description": {
+      "type": "string",
+      "default": ""
+    },
+    "highlightText": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

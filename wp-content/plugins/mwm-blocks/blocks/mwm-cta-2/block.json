@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/cta-2",
+  "version": "1.0.0",
+  "title": "mwm CTA 2",
+  "category": "mwm",
+  "description": "Bloque CTA con título (H2), descripción y botón. Incluye contenedor mwm-max-1.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "imageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "title": {
+      "type": "string",
+      "default": "¿Lista para empezar a sentirte mejor?"
+    },
+    "description": {
+      "type": "string",
+      "default": "Cuéntanos tu caso y te ayudamos a identificar el mejor siguiente paso."
+    },
+    "ctaText": {
+      "type": "string",
+      "default": "Reserva tu primera consulta"
+    },
+    "ctaUrl": {
+      "type": "string",
+      "default": "#"
+    },
+    "cta2Text": {
+      "type": "string",
+      "default": "Cuéntanos tu caso"
+    },
+    "cta2Url": {
+      "type": "string",
+      "default": "#"
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}
+

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/indicaciones-beneficios",
+  "version": "1.0.0",
+  "title": "mwm Indicaciones y beneficios",
+  "category": "vittarial-categorias",
+  "description": "Sección con indicaciones, beneficios y CTA.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Indicaciones y beneficios de la medicina integrativa"
+    },
+    "indicadaTitle": {
+      "type": "string",
+      "default": "Indicada para:"
+    },
+    "indicadaText": {
+      "type": "string",
+      "default": "Trastornos digestivos complejos\nFatiga crónica y baja energía\nEnfermedades autoinmunes (Hashimoto, celiaquía, etc.)\nDesequilibrios hormonales (tiroides, SOP, perimenopausia…)\nDolor crónico / fibromialgia\nSíntomas multisistémicos sin diagnóstico claro\nRevisión de pruebas clínicas / estudios avanzados"
+    },
+    "beneficiosTitle": {
+      "type": "string",
+      "default": "Beneficios de la medicina integrativa"
+    },
+    "beneficiosText": {
+      "type": "string",
+      "default": "Diagnóstico más preciso y personalizado\nPlan terapéutico adaptado a tu biología\nEnfoque preventivo y funcional\nAcompañamiento médico continuo\nRecuperación del equilibrio físico y emocional"
+    },
+    "ctaText": {
+      "type": "string",
+      "default": "Consulta si tu caso es adecuado"
+    },
+    "ctaUrl": {
+      "type": "string",
+      "default": "#"
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

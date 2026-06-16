@@ -1,0 +1,18 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/comunidad-propuesta",
+  "version": "1.0.0",
+  "title": "mwm Comunidad Propuesta de Valor",
+  "category": "vittarial-comunidad",
+  "description": "Sección de propuesta de valor de la comunidad con grid de tarjetas de contenidos.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "title":       { "type": "string", "default": "Un espacio pensado para cuidar la salud desde el conocimiento y la práctica" },
+    "description": { "type": "string", "default": "La comunidad de Vittaral es un entorno online de suscripción mensual que ofrece contenidos guiados, acompañamiento experto y una red de apoyo activa. Aquí encontrarás información clara, herramientas útiles y motivación constante para mejorar tu bienestar a tu propio ritmo." },
+    "items":       { "type": "array",  "default": [] }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

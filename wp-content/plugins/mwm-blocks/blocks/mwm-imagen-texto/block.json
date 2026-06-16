@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/imagen-texto",
+  "version": "1.0.0",
+  "title": "mwm Imagen + texto",
+  "category": "vittarial-categorias",
+  "description": "Bloque de dos columnas con imagen y contenido.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "eyebrow": { "type": "string", "default": "" },
+    "title": { "type": "string", "default": "" },
+    "text": { "type": "string", "default": "" },
+    "imageUrl": { "type": "string", "default": "" },
+    "imageAlt": { "type": "string", "default": "" },
+    "ctaText": { "type": "string", "default": "" },
+    "ctaUrl": { "type": "string", "default": "" },
+    "reverse": { "type": "boolean", "default": false },
+    "sectionTitle": { "type": "string", "default": "" },
+    "storyTitle": { "type": "string", "default": "" },
+    "storyText": { "type": "string", "default": "" },
+    "storyImageUrl": { "type": "string", "default": "" },
+    "storyImageAlt": { "type": "string", "default": "" },
+    "cardImageUrl": { "type": "string", "default": "" },
+    "cardImageAlt": { "type": "string", "default": "" },
+    "cardTitle": { "type": "string", "default": "" },
+    "cardDescription": { "type": "string", "default": "" },
+    "cardPrice": { "type": "string", "default": "" },
+    "cardCtaText": { "type": "string", "default": "" },
+    "cardCtaUrl": { "type": "string", "default": "" },
+    "cardTags": { "type": "string", "default": "" },
+    "emphasis": { "type": "string", "default": "" },
+    "description": { "type": "string", "default": "" }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

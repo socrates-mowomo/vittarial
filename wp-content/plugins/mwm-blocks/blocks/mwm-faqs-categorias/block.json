@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/faqs-categorias",
+  "version": "1.0.0",
+  "title": "mwm FAQs Categorías",
+  "category": "vittarial-categorias",
+  "description": "Acordeón de preguntas frecuentes con CTA de contacto al pie.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Preguntas frecuentes"
+    },
+    "items": {
+      "type": "array",
+      "default": []
+    },
+    "moreText": {
+      "type": "string",
+      "default": "¿Tienes más preguntas?"
+    },
+    "ctaText": {
+      "type": "string",
+      "default": "Habla con nuestro equipo"
+    },
+    "ctaUrl": {
+      "type": "string",
+      "default": "#"
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}
+

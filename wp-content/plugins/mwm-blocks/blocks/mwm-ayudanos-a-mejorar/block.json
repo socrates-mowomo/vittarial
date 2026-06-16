@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/ayudanos-a-mejorar",
+  "version": "1.0.0",
+  "title": "mwm Ayúdanos a mejorar",
+  "category": "vittarial-categorias",
+  "description": "Sección con texto de introducción, CTA y lista de áreas.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Áreas en las que te ayudamos a mejorar"
+    },
+    "introText": {
+      "type": "string",
+      "default": "En nuestra clínica cada plan se adapta a ti, a tu cuerpo y a tu estilo de vida, para que experimentes mejoras reales y sostenibles."
+    },
+    "ctaText": {
+      "type": "string",
+      "default": "Infórmate y pide cita"
+    },
+    "ctaUrl": {
+      "type": "string",
+      "default": "#"
+    },
+    "items": {
+      "type": "array",
+      "default": [
+        { "label": "Trastornos digestivos (SIBO, intestino irritable, disbiosis…)" },
+        { "label": "Desequilibrios hormonales (SOP, tiroides, menopausia…)" },
+        { "label": "Pérdida de peso y metabolismo" },
+        { "label": "Intolerancias y alergias alimentarias" },
+        { "label": "Fatiga crónica y bajo rendimiento" },
+        { "label": "Nutrición deportiva" },
+        { "label": "Alimentación preventiva y bienestar general" }
+      ]
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}
+

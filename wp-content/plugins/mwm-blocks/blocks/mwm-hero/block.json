@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/hero",
+  "version": "1.0.0",
+  "title": "mwm Hero",
+  "category": "mwm",
+  "description": "Sección hero con imagen, título, descripción y dos botones CTA.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Recupera tu vitalidad con medicina integrativa y nutrición personalizada"
+    },
+    "subtitle": {
+      "type": "string",
+      "default": ""
+    },
+    "description": {
+      "type": "string",
+      "default": "En Vittarial abordamos problemas de salud complejos —como alteraciones digestivas, fatiga o inflamación crónica— que no han encontrado respuesta. Combinamos análisis avanzados, medicina integrativa y dietética clínica para tratar la causa, no solo los síntomas, y devolver así a tu cuerpo su equilibrio natural."
+    },
+    "cta1Text": {
+      "type": "string",
+      "default": "Reserva tu primera consulta"
+    },
+    "cta1Url": {
+      "type": "string",
+      "default": "#"
+    },
+    "cta2Text": {
+      "type": "string",
+      "default": "Cómo podemos ayudarte"
+    },
+    "cta2Url": {
+      "type": "string",
+      "default": "#"
+    },
+    "imageUrl": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

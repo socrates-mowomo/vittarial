@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/nuestra-mision",
+  "version": "1.0.0",
+  "title": "mwm Nuestra misión",
+  "category": "vittarial-quienes-somos",
+  "description": "Sección dos columnas: acordeón de valores a la izquierda e imagen a la derecha.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Nuestra misión"
+    },
+    "description": {
+      "type": "string",
+      "default": "En Vittarial, creemos que cada persona merece acceso a una medicina que busque y trate la causa raíz de sus problemas de salud, no solo los síntomas. Nuestra misión es revolucionar el cuidado de la salud combinando análisis avanzados, medicina funcional y nutrición personalizada para ayudarte a alcanzar tu máximo potencial de bienestar."
+    },
+    "imageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "items": {
+      "type": "array",
+      "default": []
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

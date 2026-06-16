@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/trabajamos-contigo",
+  "version": "1.0.0",
+  "title": "mwm Trabajamos contigo",
+  "category": "vittarial-categorias",
+  "description": "Sección 'Cómo trabajamos contigo' con pasos del proceso y CTA.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "Tu proceso paso a paso"
+    },
+    "title": {
+      "type": "string",
+      "default": "Cómo trabajamos contigo"
+    },
+    "steps": {
+      "type": "array",
+      "default": []
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}

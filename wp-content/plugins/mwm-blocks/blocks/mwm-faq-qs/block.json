@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "mwm/faq-qs",
+  "version": "1.0.0",
+  "title": "mwm Preguntas frecuentes QS",
+  "category": "vittarial-quienes-somos",
+  "description": "Acordeón de preguntas frecuentes con CTA de contacto al pie.",
+  "textdomain": "mwm-blocks",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Preguntas frecuentes"
+    },
+    "subtitle": {
+      "type": "string",
+      "default": "Resolvemos tus dudas antes de dar el primer paso"
+    },
+    "items": {
+      "type": "array",
+      "default": []
+    },
+    "moreText": {
+      "type": "string",
+      "default": "¿Tienes más preguntas?"
+    },
+    "ctaText": {
+      "type": "string",
+      "default": "Habla con nuestro equipo"
+    },
+    "ctaUrl": {
+      "type": "string",
+      "default": "#"
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"]
+  }
+}
