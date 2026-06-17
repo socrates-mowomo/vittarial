@@ -17,6 +17,7 @@ get_header();
 get_template_part( 'template-parts/woocommerce/cat-prueba/hero' );
 get_template_part( 'template-parts/woocommerce/cat-prueba/pruebas' );
 get_template_part( 'template-parts/woocommerce/cat-prueba/productos-destacados' );
+get_template_part( 'template-parts/woocommerce/cat-prueba/informacion' );
 get_template_part( 'template-parts/woocommerce/cat-prueba/faqs' );
 get_template_part( 'template-parts/woocommerce/cat-prueba/banner-cta' );
 

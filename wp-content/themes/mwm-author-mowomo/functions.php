@@ -137,6 +137,36 @@ add_action( 'wp_enqueue_scripts', function() {
 				filemtime( $cat_prueba_css )
 			);
 		}
+
+		$card_product_css = get_template_directory() . '/assets/css/components/card-product.css';
+		if ( file_exists( $card_product_css ) ) {
+			wp_enqueue_style(
+				'mwm-card-product',
+				get_template_directory_uri() . '/assets/css/components/card-product.css',
+				array( 'mwm-blocks-front' ),
+				filemtime( $card_product_css )
+			);
+		}
+
+		$cat_prueba_js = get_template_directory() . '/assets/js/cat-prueba.js';
+		if ( file_exists( $cat_prueba_js ) ) {
+			wp_enqueue_script(
+				'mwm-cat-prueba',
+				get_template_directory_uri() . '/assets/js/cat-prueba.js',
+				array(),
+				filemtime( $cat_prueba_js ),
+				true
+			);
+			wp_localize_script(
+				'mwm-cat-prueba',
+				'vitDestacados',
+				array(
+					'ajaxUrl'             => admin_url( 'admin-ajax.php' ),
+					'nonce'               => wp_create_nonce( 'mwm_prueba_filters' ),
+					'labelCaracteristicas' => __( 'Características', 'mwm-author-mowomo' ),
+				)
+			);
+		}
 	}
 } );
 
@@ -849,4 +879,220 @@ function mwm_vittarial_pattern_shortcode( $atts ): string {
 }
 
 add_shortcode( 'pattern', 'mwm_vittarial_pattern_shortcode' );
+
+// ── Helpers — opciones dinámicas para filtros de la categoría prueba ────────
+
+function mwm_prueba_filter_options( $meta_key ) {
+	global $wpdb;
+	$cat = get_term_by( 'slug', 'prueba', 'product_cat' );
+	if ( ! $cat ) {
+		return array();
+	}
+	$ids = get_objects_in_term( $cat->term_id, 'product_cat' );
+	if ( empty( $ids ) || is_wp_error( $ids ) ) {
+		return array();
+	}
+	$int_ids = implode( ',', array_map( 'intval', $ids ) );
+	$rows    = $wpdb->get_col(
+		$wpdb->prepare(
+			"SELECT DISTINCT meta_value FROM {$wpdb->postmeta}
+			 WHERE meta_key = %s AND post_id IN ({$int_ids}) AND meta_value != ''",
+			$meta_key
+		)
+	);
+	return array_values( array_filter( array_map( 'trim', (array) $rows ) ) );
+}
+
+function mwm_prueba_caracteristicas_options() {
+	global $wpdb;
+	$cat = get_term_by( 'slug', 'prueba', 'product_cat' );
+	if ( ! $cat ) {
+		return array();
+	}
+	$ids = get_objects_in_term( $cat->term_id, 'product_cat' );
+	if ( empty( $ids ) || is_wp_error( $ids ) ) {
+		return array();
+	}
+	$int_ids = implode( ',', array_map( 'intval', $ids ) );
+	$rows    = $wpdb->get_col(
+		$wpdb->prepare(
+			"SELECT meta_value FROM {$wpdb->postmeta}
+			 WHERE meta_key = %s AND post_id IN ({$int_ids}) AND meta_value != ''",
+			'mwm_prueba_caracteristicas'
+		)
+	);
+	$all = array();
+	foreach ( (array) $rows as $raw ) {
+		if ( is_serialized( $raw ) ) {
+			// Dato heredado del campo checkbox anterior
+			$values = maybe_unserialize( $raw );
+			foreach ( (array) $values as $val ) {
+				if ( '' !== trim( $val ) ) {
+					$all[] = trim( $val );
+				}
+			}
+		} else {
+			// Nuevo formato textarea: una característica por línea
+			foreach ( array_filter( array_map( 'trim', explode( "\n", $raw ) ) ) as $val ) {
+				$all[] = $val;
+			}
+		}
+	}
+	return array_values( array_unique( $all ) );
+}
+
+// ----------------------------------------------------------------
+// AJAX — Filtrado de productos destacados (categoría prueba)
+// ----------------------------------------------------------------
+add_action( 'wp_ajax_mwm_filter_prueba',        'mwm_ajax_filter_prueba' );
+add_action( 'wp_ajax_nopriv_mwm_filter_prueba', 'mwm_ajax_filter_prueba' );
+
+function mwm_ajax_filter_prueba() {
+	check_ajax_referer( 'mwm_prueba_filters', 'nonce' );
+
+	// Sanitización de inputs
+	$tipo_prueba      = sanitize_text_field( $_POST['tipo_prueba']      ?? '' );
+	$modalidad        = sanitize_text_field( $_POST['modalidad']        ?? '' );
+	$precio           = sanitize_text_field( $_POST['precio']           ?? '' );
+	$tipo_muestra     = sanitize_text_field( $_POST['tipo_muestra']     ?? '' );
+	$tiempo_resultado = sanitize_text_field( $_POST['tiempo_resultado'] ?? '' );
+	$ordenar          = sanitize_text_field( $_POST['ordenar']          ?? '' );
+	$caracteristicas  = array_filter(
+		array_map( 'sanitize_text_field', (array) ( $_POST['caracteristicas'] ?? array() ) )
+	);
+
+	// ── Base de la query ──────────────────────────────────────────────────
+	$query_args = array(
+		'post_type'      => 'product',
+		'posts_per_page' => 2,
+		'post_status'    => 'publish',
+		'tax_query'      => array(
+			array(
+				'taxonomy' => 'product_cat',
+				'field'    => 'slug',
+				'terms'    => 'prueba',
+			),
+		),
+	);
+
+	// ── Filtros de meta ───────────────────────────────────────────────────
+	$meta_query = array( 'relation' => 'AND' );
+
+	if ( $tipo_prueba ) {
+		$meta_query[] = array(
+			'key'     => 'mwm_prueba_tipo',
+			'value'   => $tipo_prueba,
+			'compare' => '=',
+		);
+	}
+
+	if ( $modalidad ) {
+		$meta_query[] = array(
+			'key'     => 'mwm_prueba_modalidad',
+			'value'   => $modalidad,
+			'compare' => '=',
+		);
+	}
+
+	if ( $tipo_muestra ) {
+		$meta_query[] = array(
+			'key'     => 'mwm_prueba_tipo_muestra',
+			'value'   => $tipo_muestra,
+			'compare' => '=',
+		);
+	}
+
+	if ( $tiempo_resultado ) {
+		$meta_query[] = array(
+			'key'     => 'mwm_prueba_tiempo_resultado',
+			'value'   => $tiempo_resultado,
+			'compare' => '=',
+		);
+	}
+
+	// Rango de precios (meta WooCommerce _price)
+	if ( $precio ) {
+		switch ( $precio ) {
+			case 'menos_50':
+				$meta_query[] = array( 'key' => '_price', 'value' => 50, 'compare' => '<', 'type' => 'NUMERIC' );
+				break;
+			case '50_100':
+				$meta_query[] = array( 'key' => '_price', 'value' => array( 50, 100 ), 'compare' => 'BETWEEN', 'type' => 'NUMERIC' );
+				break;
+			case '100_200':
+				$meta_query[] = array( 'key' => '_price', 'value' => array( 100, 200 ), 'compare' => 'BETWEEN', 'type' => 'NUMERIC' );
+				break;
+			case 'mas_200':
+				$meta_query[] = array( 'key' => '_price', 'value' => 200, 'compare' => '>', 'type' => 'NUMERIC' );
+				break;
+		}
+	}
+
+	// Características: lógica OR (el producto tiene al menos una de las seleccionadas)
+	if ( ! empty( $caracteristicas ) ) {
+		$car_query = array( 'relation' => 'OR' );
+		foreach ( $caracteristicas as $car ) {
+			$car_query[] = array(
+				'key'     => 'mwm_prueba_caracteristicas',
+				'value'   => $car,
+				'compare' => 'LIKE',
+			);
+		}
+		$meta_query[] = $car_query;
+	}
+
+	if ( count( $meta_query ) > 1 ) {
+		$query_args['meta_query'] = $meta_query;
+	}
+
+	// ── Ordenación ────────────────────────────────────────────────────────
+	switch ( $ordenar ) {
+		case 'precio_asc':
+			$query_args['orderby']  = 'meta_value_num';
+			$query_args['meta_key'] = '_price';
+			$query_args['order']    = 'ASC';
+			break;
+		case 'precio_desc':
+			$query_args['orderby']  = 'meta_value_num';
+			$query_args['meta_key'] = '_price';
+			$query_args['order']    = 'DESC';
+			break;
+		case 'nombre_az':
+			$query_args['orderby'] = 'title';
+			$query_args['order']   = 'ASC';
+			break;
+		case 'nombre_za':
+			$query_args['orderby'] = 'title';
+			$query_args['order']   = 'DESC';
+			break;
+		default:
+			$query_args['orderby'] = 'menu_order';
+			$query_args['order']   = 'ASC';
+	}
+
+	// ── Render ────────────────────────────────────────────────────────────
+	$query = new WP_Query( $query_args );
+
+	ob_start();
+
+	if ( $query->have_posts() ) {
+		while ( $query->have_posts() ) {
+			$query->the_post();
+			get_template_part(
+				'template-parts/woocommerce/cat-prueba/card-producto',
+				null,
+				array( 'product_id' => get_the_ID() )
+			);
+		}
+		wp_reset_postdata();
+	} else {
+		echo '<p class="vit-cat-prueba-destacados__empty">'
+			. esc_html__( 'No hay productos con los filtros seleccionados.', 'mwm-author-mowomo' )
+			. '</p>';
+	}
+
+	$html = ob_get_clean();
+
+	wp_send_json_success( array( 'html' => $html ) );
+}
 

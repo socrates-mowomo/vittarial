@@ -218,7 +218,7 @@ blockquote{
 }
 
 .wp-block-mwm-hero .mwm-hero__title {
-	color:          var(--Blanco-pureza, #F8F7F6);
+	color:          var(--vit-dark);
 	font-family:    Outfit, sans-serif;
 	font-size:      56px;
 	font-style:     normal;
@@ -234,7 +234,7 @@ blockquote{
 }
 
 .wp-block-mwm-hero .mwm-hero__description {
-	color:          var(--Blanco-pureza, #F8F7F6);
+	color:          var(--vit-dark);
 	font-family:    Urbanist, sans-serif;
 	font-size:      14px;
 	font-style:     normal;
