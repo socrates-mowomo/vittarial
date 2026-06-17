@@ -1,0 +1,241 @@
+/* ==========================================================================
+   Hero — Categoría Prueba (ID 38)
+   Prefijo: vit-cat-prueba-hero
+   Cargado condicionalmente solo en is_tax('product_cat', 'prueba').
+   ========================================================================== */
+
+/* 1. Wrapper ---------------------------------------------------------------- */
+.vit-cat-prueba-hero {
+	position: relative;
+	min-height: 811px;
+	overflow: hidden;
+	display: flex;
+	align-items: flex-end;
+}
+
+/* 2. Fondo (imagen de la categoría) ---------------------------------------- */
+.vit-cat-prueba-hero__bg {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	background-size: cover;
+	background-position: center;
+}
+
+/* 3. Overlay degradado ----------------------------------------------------- */
+.vit-cat-prueba-hero__overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: linear-gradient(250deg, rgba(16, 46, 62, 0.00) 30.49%, #102E3E 100%);
+}
+
+/* 4. Contenido (título + descripción) -------------------------------------- */
+.vit-cat-prueba-hero__content {
+	position: relative;
+	z-index: 2;
+	padding: 0 64px 60px;
+	max-width: 570px;
+}
+
+/* 5. Título ----------------------------------------------------------------- */
+.vit-cat-prueba-hero__title {
+	margin: 0 0 16px;
+	color: var(--Blanco-pureza, #F8F7F6);
+	font-family: var(--vit-font-heading);
+	font-size: 56px;
+	font-weight: 400;
+	line-height: 1.2;
+}
+
+.vit-cat-prueba-hero__emphasis {
+	display: inline;
+	font-style: italic;
+}
+
+/* 6. Descripción ------------------------------------------------------------ */
+.vit-cat-prueba-hero__desc {
+	color: var(--Blanco-pureza, #F8F7F6);
+	font-family: var(--vit-font-body);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.2;
+	max-width: 399px;
+}
+
+.vit-cat-prueba-hero__desc p {
+	margin: 0;
+}
+
+/* 7. Cat Header Prueba ---------------------------------------------------------------- */
+
+.tax-product_cat.term-prueba header {
+	background-color: transparent !important;
+}
+
+/* 7. Responsive ------------------------------------------------------------- */
+@media (max-width: 991px) {
+	.vit-cat-prueba-hero {
+		min-height: 600px;
+	}
+
+	.vit-cat-prueba-hero__content {
+		padding: 0 40px 48px;
+	}
+
+	.vit-cat-prueba-hero__title {
+		font-size: var(--wp--preset--font-size--lz-font-size-40);
+	}
+}
+
+@media (max-width: 767px) {
+	.vit-cat-prueba-hero {
+		min-height: 480px;
+	}
+
+	.vit-cat-prueba-hero__content {
+		padding: 0 20px 40px;
+		max-width: 100%;
+	}
+
+	.vit-cat-prueba-hero__title {
+		font-size: var(--wp--preset--font-size--lz-font-size-40);
+	}
+
+	.vit-cat-prueba-hero__desc {
+		max-width: 100%;
+	}
+}
+
+/* ========== CATS ========== */
+
+.vit-cat-prueba-cats {
+	background: var(--vit-bg);
+	padding: 64px 0;
+}
+
+.vit-cat-prueba-cats__inner {
+	margin: 0 auto;
+	max-width: 1440px;
+	padding: 0 64px;
+}
+
+.vit-cat-prueba-cats__heading {
+	color:       var(--vit-dark);
+	font-family: var(--vit-font-heading);
+	font-size:   40px;
+	font-weight: 400;
+	line-height: 1;
+	margin:      0 0 40px;
+	text-align:  center;
+}
+
+.vit-cat-prueba-cats__grid {
+	display: flex;
+	gap:     16px;
+}
+
+.vit-cat-prueba-cats__card {
+	background:      var(--vit-dark);
+	border-radius:   8px;
+	display:         flex;
+	flex:            1 1 0;
+	flex-direction:  column;
+	justify-content: space-between;
+	overflow:        hidden;
+	padding:         40px 24px;
+	text-decoration: none;
+	transition:      opacity .2s ease;
+}
+
+.vit-cat-prueba-cats__card:hover {
+	opacity: .9;
+}
+
+.vit-cat-prueba-cats__card-body {
+	align-items:    center;
+	display:        flex;
+	flex-direction: column;
+	gap:            16px;
+}
+
+.vit-cat-prueba-cats__icon {
+	align-items:     center;
+	display:         flex;
+	flex-shrink:     0;
+	height:          64px;
+	justify-content: center;
+	width:           64px;
+}
+
+.vit-cat-prueba-cats__icon svg,
+.vit-cat-prueba-cats__icon-img {
+	display:    block;
+	height:     64px;
+	object-fit: contain;
+	width:      64px;
+}
+
+.vit-cat-prueba-cats__card-title {
+	color:       var(--Blanco-pureza);
+	font-family: var(--vit-font-heading);
+	font-size:   24px;
+	font-weight: 400;
+	line-height: 1;
+	text-align:  center;
+}
+
+.vit-cat-prueba-cats__card-desc {
+	color:       var(--vit-mint);
+	font-family: var(--vit-font-body);
+	font-size:   14px;
+	font-weight: 400;
+	line-height: 1.2;
+	margin:      0;
+	text-align:  center;
+}
+
+.vit-cat-prueba-cats__card-link {
+	align-items:     center;
+	color:           var(--vit-teal);
+	display:         flex;
+	font-family:     var(--vit-font-body);
+	font-size:       16px;
+	font-weight:     600;
+	gap:             8px;
+	justify-content: center;
+	margin-top:      24px;
+}
+
+/* Responsive */
+
+@media (max-width: 1199px) {
+	.vit-cat-prueba-cats__grid {
+		flex-wrap: wrap;
+	}
+	.vit-cat-prueba-cats__card {
+		flex: 1 1 calc(50% - 8px);
+	}
+}
+
+@media (max-width: 991px) {
+	.vit-cat-prueba-cats__inner {
+		padding: 0 40px;
+	}
+}
+
+@media (max-width: 767px) {
+	.vit-cat-prueba-cats {
+		padding: 48px 0;
+	}
+	.vit-cat-prueba-cats__inner {
+		padding: 0 20px;
+	}
+	.vit-cat-prueba-cats__heading {
+		font-size: 32px;
+		margin-bottom: 24px;
+	}
+	.vit-cat-prueba-cats__card {
+		flex: 1 1 100%;
+	}
+}

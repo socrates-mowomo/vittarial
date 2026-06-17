@@ -5,3 +5,12 @@ Version:      1.0.0
 Author:       mowomo
 Text Domain:  mwm-author-mowomo
 */
+
+:root {
+    /* Colores ------------------------------------------------------------- */
+    --Blanco-pureza: #F8F7F6;
+
+    /* Fuentes ------------------------------------------------------------- */
+    --headings-font: 'Outfit', sans-serif;
+    --body-font: 'Urbanist', sans-serif;
+}

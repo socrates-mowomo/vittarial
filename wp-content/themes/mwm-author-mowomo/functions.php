@@ -124,6 +124,23 @@ add_action( 'wp_enqueue_scripts', function() {
 } );
 
 // ----------------------------------------------------------------
+// Assets específicos por categoría de producto
+// ----------------------------------------------------------------
+add_action( 'wp_enqueue_scripts', function() {
+	if ( is_tax( 'product_cat', 'prueba' ) ) {
+		$cat_prueba_css = get_template_directory() . '/assets/css/categories/cat-prueba.css';
+		if ( file_exists( $cat_prueba_css ) ) {
+			wp_enqueue_style(
+				'mwm-cat-prueba',
+				get_template_directory_uri() . '/assets/css/categories/cat-prueba.css',
+				array( 'mwm-blocks-front' ),
+				filemtime( $cat_prueba_css )
+			);
+		}
+	}
+} );
+
+// ----------------------------------------------------------------
 // Estilos en el editor de bloques (respaldo)
 // ----------------------------------------------------------------
 add_action( 'enqueue_block_editor_assets', function() {
@@ -529,6 +546,251 @@ add_action( 'created_category', function( $term_id ) {
 } );
 add_action( 'edited_category', function( $term_id ) {
 	mwm_vittarial_save_category_meta( (int) $term_id );
+} );
+
+// ----------------------------------------------------------------
+// Prueba — Repeater de items para la sección "Nuestras pruebas"
+// ----------------------------------------------------------------
+
+/**
+ * Carga wp_enqueue_media() en la pantalla de edición de product_cat
+ * para que el selector de imágenes esté disponible.
+ */
+add_action( 'admin_enqueue_scripts', function( $hook_suffix ) {
+	if ( ! in_array( $hook_suffix, array( 'term.php', 'edit-tags.php' ), true ) ) {
+		return;
+	}
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen || ( $screen->taxonomy ?? '' ) !== 'product_cat' ) {
+		return;
+	}
+	wp_enqueue_media();
+} );
+
+/**
+ * UI del repeater en la pantalla de edición de la categoría "prueba" (product_cat).
+ * Campos por fila: imagen (attachment ID), título, descripción, enlace.
+ */
+add_action( 'product_cat_edit_form_fields', function( $term ) {
+	if ( 'prueba' !== $term->slug ) {
+		return;
+	}
+
+	$items = get_term_meta( (int) $term->term_id, 'vittarial_cat_prueba_items', true );
+	if ( ! is_array( $items ) ) {
+		$items = array();
+	}
+
+	wp_nonce_field( 'mwm_prueba_items_save', 'mwm_prueba_items_nonce' );
+	?>
+	<tr class="form-field">
+		<th scope="row">
+			<label><?php esc_html_e( 'Sección «Nuestras pruebas» — Items', 'mwm-author-mowomo' ); ?></label>
+		</th>
+		<td>
+
+			<div id="mwm-prueba-items">
+
+				<?php foreach ( $items as $i => $item ) :
+					$image_id   = absint( $item['image_id'] ?? 0 );
+					$title      = esc_attr( $item['title'] ?? '' );
+					$desc       = esc_textarea( $item['desc'] ?? '' );
+					$link       = esc_attr( $item['link'] ?? '' );
+					$img_html   = $image_id
+						? wp_get_attachment_image( $image_id, array( 80, 80 ), false, array( 'style' => 'width:80px;height:80px;object-fit:cover;border-radius:4px;display:block;' ) )
+						: '';
+				?>
+				<div class="mwm-prueba-item" style="border:1px solid #ddd;border-radius:4px;padding:16px;margin-bottom:12px;background:#fff;">
+					<p style="margin:0 0 8px;">
+						<label style="font-weight:600;display:block;margin-bottom:4px;"><?php esc_html_e( 'Imagen / Ícono', 'mwm-author-mowomo' ); ?></label>
+						<input type="hidden" class="mwm-prueba-img-input" name="vittarial_prueba_items[<?= (int) $i; ?>][image_id]" value="<?= $image_id ?: ''; ?>">
+						<div class="mwm-prueba-img-preview"><?= $img_html; ?></div>
+						<button type="button" class="button mwm-prueba-img-upload" style="margin-top:6px;"><?php esc_html_e( 'Seleccionar imagen', 'mwm-author-mowomo' ); ?></button>
+						<button type="button" class="button mwm-prueba-img-remove" style="margin-top:6px;<?php echo $image_id ? '' : 'display:none;'; ?>"><?php esc_html_e( 'Eliminar imagen', 'mwm-author-mowomo' ); ?></button>
+					</p>
+					<p style="margin:0 0 8px;">
+						<label style="font-weight:600;display:block;margin-bottom:4px;"><?php esc_html_e( 'Título', 'mwm-author-mowomo' ); ?></label>
+						<input type="text" name="vittarial_prueba_items[<?= (int) $i; ?>][title]" value="<?= $title; ?>" style="width:100%;">
+					</p>
+					<p style="margin:0 0 8px;">
+						<label style="font-weight:600;display:block;margin-bottom:4px;"><?php esc_html_e( 'Descripción', 'mwm-author-mowomo' ); ?></label>
+						<textarea name="vittarial_prueba_items[<?= (int) $i; ?>][desc]" rows="2" style="width:100%;"><?= $desc; ?></textarea>
+					</p>
+					<p style="margin:0 0 12px;">
+						<label style="font-weight:600;display:block;margin-bottom:4px;"><?php esc_html_e( 'Enlace (URL)', 'mwm-author-mowomo' ); ?></label>
+						<input type="url" name="vittarial_prueba_items[<?= (int) $i; ?>][link]" value="<?= $link; ?>" placeholder="https://" style="width:100%;">
+					</p>
+					<button type="button" class="button mwm-prueba-remove"><?php esc_html_e( '− Eliminar item', 'mwm-author-mowomo' ); ?></button>
+				</div>
+				<?php endforeach; ?>
+
+			</div>
+
+			<button type="button" class="button button-secondary" id="mwm-prueba-add">
+				<?php esc_html_e( '+ Añadir item', 'mwm-author-mowomo' ); ?>
+			</button>
+
+			<script>
+			( function() {
+				var container = document.getElementById( 'mwm-prueba-items' );
+				var addBtn    = document.getElementById( 'mwm-prueba-add' );
+				var count     = <?= (int) count( $items ); ?>;
+
+				var lImg    = <?= wp_json_encode( __( 'Imagen / Ícono', 'mwm-author-mowomo' ) ); ?>;
+				var lSel    = <?= wp_json_encode( __( 'Seleccionar imagen', 'mwm-author-mowomo' ) ); ?>;
+				var lDelImg = <?= wp_json_encode( __( 'Eliminar imagen', 'mwm-author-mowomo' ) ); ?>;
+				var lTitle  = <?= wp_json_encode( __( 'Título', 'mwm-author-mowomo' ) ); ?>;
+				var lDesc   = <?= wp_json_encode( __( 'Descripción', 'mwm-author-mowomo' ) ); ?>;
+				var lLink   = <?= wp_json_encode( __( 'Enlace (URL)', 'mwm-author-mowomo' ) ); ?>;
+				var lDel    = <?= wp_json_encode( __( '− Eliminar item', 'mwm-author-mowomo' ) ); ?>;
+
+				function initImgField( wrap ) {
+					var input   = wrap.querySelector( '.mwm-prueba-img-input' );
+					var preview = wrap.querySelector( '.mwm-prueba-img-preview' );
+					var upload  = wrap.querySelector( '.mwm-prueba-img-upload' );
+					var remove  = wrap.querySelector( '.mwm-prueba-img-remove' );
+
+					upload.addEventListener( 'click', function( e ) {
+						e.preventDefault();
+						var frame = wp.media( {
+							title:    'Selecciona una imagen',
+							button:   { text: 'Usar esta imagen' },
+							library:  { type: 'image' },
+							multiple: false
+						} );
+						frame.on( 'select', function() {
+							var att = frame.state().get( 'selection' ).first().toJSON();
+							input.value = att.id || '';
+							var url = ( att.sizes && att.sizes.medium )
+								? att.sizes.medium.url
+								: ( att.url || '' );
+							preview.innerHTML = url
+								? '<img src="' + url + '" style="width:80px;height:80px;object-fit:cover;border-radius:4px;display:block;margin-top:6px;">'
+								: '';
+							remove.style.display = '';
+						} );
+						frame.open();
+					} );
+
+					remove.addEventListener( 'click', function( e ) {
+						e.preventDefault();
+						input.value         = '';
+						preview.innerHTML   = '';
+						remove.style.display = 'none';
+					} );
+				}
+
+				function bindRemove( row ) {
+					row.querySelector( '.mwm-prueba-remove' ).addEventListener( 'click', function() {
+						container.removeChild( row );
+						reindex();
+					} );
+				}
+
+				function reindex() {
+					Array.prototype.forEach.call(
+						container.querySelectorAll( '.mwm-prueba-item' ),
+						function( row, i ) {
+							Array.prototype.forEach.call( row.querySelectorAll( '[name]' ), function( el ) {
+								el.name = el.name.replace( /\[\d+\]/, '[' + i + ']' );
+							} );
+						}
+					);
+				}
+
+				function makeRow( i ) {
+					var div = document.createElement( 'div' );
+					div.className = 'mwm-prueba-item';
+					div.style.cssText = 'border:1px solid #ddd;border-radius:4px;padding:16px;margin-bottom:12px;background:#fff;';
+					div.innerHTML =
+						'<p style="margin:0 0 8px;">' +
+							'<label style="font-weight:600;display:block;margin-bottom:4px;">' + lImg + '</label>' +
+							'<input type="hidden" class="mwm-prueba-img-input" name="vittarial_prueba_items[' + i + '][image_id]" value="">' +
+							'<div class="mwm-prueba-img-preview"></div>' +
+							'<button type="button" class="button mwm-prueba-img-upload" style="margin-top:6px;">' + lSel + '</button>' +
+							'<button type="button" class="button mwm-prueba-img-remove" style="margin-top:6px;display:none;">' + lDelImg + '</button>' +
+						'</p>' +
+						'<p style="margin:0 0 8px;">' +
+							'<label style="font-weight:600;display:block;margin-bottom:4px;">' + lTitle + '</label>' +
+							'<input type="text" name="vittarial_prueba_items[' + i + '][title]" style="width:100%;">' +
+						'</p>' +
+						'<p style="margin:0 0 8px;">' +
+							'<label style="font-weight:600;display:block;margin-bottom:4px;">' + lDesc + '</label>' +
+							'<textarea name="vittarial_prueba_items[' + i + '][desc]" rows="2" style="width:100%;"></textarea>' +
+						'</p>' +
+						'<p style="margin:0 0 12px;">' +
+							'<label style="font-weight:600;display:block;margin-bottom:4px;">' + lLink + '</label>' +
+							'<input type="url" name="vittarial_prueba_items[' + i + '][link]" placeholder="https://" style="width:100%;">' +
+						'</p>' +
+						'<button type="button" class="button mwm-prueba-remove">' + lDel + '</button>';
+					return div;
+				}
+
+				// Inicializar filas existentes
+				Array.prototype.forEach.call( container.querySelectorAll( '.mwm-prueba-item' ), function( row ) {
+					initImgField( row );
+					bindRemove( row );
+				} );
+
+				addBtn.addEventListener( 'click', function() {
+					var row = makeRow( count++ );
+					container.appendChild( row );
+					initImgField( row );
+					bindRemove( row );
+				} );
+			} )();
+			</script>
+
+		</td>
+	</tr>
+	<?php
+} );
+
+/**
+ * Guardar el repeater al editar la categoría "prueba".
+ * Campos: image_id (int), title, desc, link.
+ */
+add_action( 'edited_product_cat', function( $term_id ) {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+
+	$nonce = isset( $_POST['mwm_prueba_items_nonce'] ) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		? (string) wp_unslash( $_POST['mwm_prueba_items_nonce'] )
+		: '';
+	if ( empty( $nonce ) || ! wp_verify_nonce( $nonce, 'mwm_prueba_items_save' ) ) {
+		return;
+	}
+
+	$term = get_term( (int) $term_id, 'product_cat' );
+	if ( ! $term || is_wp_error( $term ) || 'prueba' !== $term->slug ) {
+		return;
+	}
+
+	if ( ! isset( $_POST['vittarial_prueba_items'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		delete_term_meta( (int) $term_id, 'vittarial_cat_prueba_items' );
+		return;
+	}
+
+	$raw   = (array) wp_unslash( $_POST['vittarial_prueba_items'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	$items = array();
+
+	foreach ( $raw as $entry ) {
+		$image_id = absint( $entry['image_id'] ?? 0 );
+		$title    = sanitize_text_field( (string) ( $entry['title'] ?? '' ) );
+		$desc     = sanitize_textarea_field( (string) ( $entry['desc'] ?? '' ) );
+		$link     = esc_url_raw( (string) ( $entry['link'] ?? '' ) );
+
+		if ( $image_id || $title || $desc ) {
+			$items[] = compact( 'image_id', 'title', 'desc', 'link' );
+		}
+	}
+
+	if ( $items ) {
+		update_term_meta( (int) $term_id, 'vittarial_cat_prueba_items', $items );
+	} else {
+		delete_term_meta( (int) $term_id, 'vittarial_cat_prueba_items' );
+	}
 } );
 
 // ----------------------------------------------------------------

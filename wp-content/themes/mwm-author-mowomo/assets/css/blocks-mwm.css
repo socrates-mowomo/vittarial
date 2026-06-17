@@ -49,6 +49,7 @@ body { margin: 0; }
 	--vit-bg:           #f8f7f6;
 	--vit-font-heading: "Outfit", sans-serif;
 	--vit-font-body:    "Urbanist", sans-serif;
+	--Blanco-pureza:    #F8F7F6;
 }
 
 .block-editor-block-icon{
@@ -217,8 +218,14 @@ blockquote{
 }
 
 .wp-block-mwm-hero .mwm-hero__title {
-	color:var(--vit-dark);
-	margin:0 0 24px;
+	color:          var(--Blanco-pureza, #F8F7F6);
+	font-family:    Outfit, sans-serif;
+	font-size:      56px;
+	font-style:     normal;
+	font-weight:    400;
+	line-height:    120%;
+	letter-spacing: -1.12px;
+	margin:         0 0 24px;
 }
 
 .wp-block-mwm-hero .mwm-hero__subtitle {
@@ -227,12 +234,13 @@ blockquote{
 }
 
 .wp-block-mwm-hero .mwm-hero__description {
-	color:          var(--vit-slate);
-	font-family:    var(--vit-font-body);
-	font-size:      16px;
+	color:          var(--Blanco-pureza, #F8F7F6);
+	font-family:    Urbanist, sans-serif;
+	font-size:      14px;
+	font-style:     normal;
 	font-weight:    400;
-	letter-spacing: -0.01em;
-	line-height:    1.5;
+	line-height:    120%;
+	letter-spacing: -0.14px;
 	margin:         0 0 1.5rem;
 }
 
